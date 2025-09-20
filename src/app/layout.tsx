@@ -3,7 +3,7 @@ import './globals.css';
 import { Toaster } from "@/components/ui/toaster";
 
 export const metadata: Metadata = {
-  title: 'PulseGuard',
+  title: 'PulsePlay',
   description: 'AI-powered injury prevention and performance for athletes.',
 };
 

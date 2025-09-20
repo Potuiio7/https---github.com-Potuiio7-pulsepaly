@@ -38,7 +38,7 @@ export default function SignupPage() {
                 <CardHeader className="text-center">
                     <div className="flex justify-center items-center gap-2 mb-4">
                         <Logo className="w-8 h-8 text-primary" />
-                        <CardTitle className="text-3xl font-bold tracking-tight">PulseGuard</CardTitle>
+                        <CardTitle className="text-3xl font-bold tracking-tight">PulsePlay</CardTitle>
                     </div>
                     <CardDescription>Create an account to start your journey.</CardDescription>
                 </CardHeader>
