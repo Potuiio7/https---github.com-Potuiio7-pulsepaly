@@ -14,6 +14,7 @@ const weeklyStats = [
 
 export default function ReportsPage() {
   const heatmapImage = PlaceHolderImages.find(p => p.id === "heatmap-1");
+  const injuryHeatmapImage = PlaceHolderImages.find(p => p.id === "injury-heatmap-1");
 
   return (
     <div className="space-y-6">
@@ -22,8 +23,8 @@ export default function ReportsPage() {
         <p className="text-muted-foreground">Track your weekly progress and key statistics.</p>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <Card>
+      <div className="grid grid-cols-1 lg:grid-cols-5 gap-6">
+        <Card className="lg:col-span-3">
           <CardHeader>
             <CardTitle>Player Heatmap</CardTitle>
             <CardDescription>Movement patterns from your last recorded match.</CardDescription>
@@ -47,8 +48,34 @@ export default function ReportsPage() {
             )}
           </CardContent>
         </Card>
-
-        <Card>
+        
+        <Card className="lg:col-span-2">
+            <CardHeader>
+                <CardTitle>Injury Risk Heatmap</CardTitle>
+                <CardDescription>AI prediction of at-risk body parts.</CardDescription>
+            </CardHeader>
+            <CardContent>
+                {injuryHeatmapImage ? (
+                <div className="w-full overflow-hidden rounded-lg border flex justify-center items-center">
+                    <Image
+                    src={injuryHeatmapImage.imageUrl}
+                    alt={injuryHeatmapImage.description}
+                    width={400}
+                    height={600}
+                    className="object-contain w-full h-full"
+                    data-ai-hint={injuryHeatmapImage.imageHint}
+                    />
+                </div>
+                ) : (
+                    <div className="aspect-video w-full bg-muted rounded-lg flex items-center justify-center">
+                        <p className="text-muted-foreground">Injury heatmap not available</p>
+                    </div>
+                )}
+            </CardContent>
+        </Card>
+      </div>
+      
+      <Card>
           <CardHeader>
             <CardTitle>Weekly Summary</CardTitle>
             <CardDescription>Your key performance indicators for this week.</CardDescription>
@@ -78,7 +105,7 @@ export default function ReportsPage() {
             </Table>
           </CardContent>
         </Card>
-      </div>
+
     </div>
   );
 }

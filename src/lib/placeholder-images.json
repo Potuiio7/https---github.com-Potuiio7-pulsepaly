@@ -5,6 +5,12 @@
       "description": "A heatmap of a football pitch showing player movement.",
       "imageUrl": "https://picsum.photos/seed/heatmap1/600/400",
       "imageHint": "heatmap soccer"
+    },
+    {
+      "id": "injury-heatmap-1",
+      "description": "A heatmap of the human body showing areas with high injury risk.",
+      "imageUrl": "https://picsum.photos/seed/injuryHeatmap1/400/600",
+      "imageHint": "injury risk"
     }
   ]
 }

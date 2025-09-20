@@ -4,7 +4,7 @@ import { useState, useEffect } from "react";
 import { assessInjuryRisk, AssessInjuryRiskOutput } from "@/ai/flows/assess-injury-risk";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
-import { Activity, Heart, Wind, Zap } from "lucide-react";
+import { Activity, Heart, Wind, Zap, Gauge } from "lucide-react";
 import { Bar, BarChart, ResponsiveContainer, XAxis, YAxis, Tooltip } from "recharts";
 import { Skeleton } from "@/components/ui/skeleton";
 
@@ -15,6 +15,7 @@ export default function DashboardPage() {
 
   useEffect(() => {
     async function fetchData() {
+      setLoading(true);
       try {
         const mockInput = {
           playerProfile: "24-year-old male, 180cm, 75kg, Striker. History of minor ankle sprains.",
@@ -67,7 +68,7 @@ export default function DashboardPage() {
         </Card>
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Sprint Speed</CardTitle>
+            <CardTitle className="text-sm font-medium">Max Speed</CardTitle>
             <Wind className="h-4 w-4 text-primary" />
           </CardHeader>
           <CardContent>
@@ -77,7 +78,7 @@ export default function DashboardPage() {
         </Card>
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Training Load</CardTitle>
+            <CardTitle className="text-sm font-medium">Workload</CardTitle>
             <Activity className="h-4 w-4 text-primary" />
           </CardHeader>
           <CardContent>
@@ -87,12 +88,12 @@ export default function DashboardPage() {
         </Card>
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Energy Expended</CardTitle>
-            <Zap className="h-4 w-4 text-primary" />
+            <CardTitle className="text-sm font-medium">Fatigue Level</CardTitle>
+            <Gauge className="h-4 w-4 text-primary" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">3,450 kcal</div>
-            <p className="text-xs text-muted-foreground">Total for this week</p>
+            <div className="text-2xl font-bold">Moderate</div>
+            <p className="text-xs text-muted-foreground">Recovery time: 24h</p>
           </CardContent>
         </Card>
       </div>
@@ -138,7 +139,7 @@ export default function DashboardPage() {
         </Card>
         <Card className="lg:col-span-4">
           <CardHeader>
-            <CardTitle>Weekly Activity</CardTitle>
+            <CardTitle>Weekly Workload</CardTitle>
             <CardDescription>Energy expenditure (kcal) this week.</CardDescription>
           </CardHeader>
           <CardContent className="pl-2">
