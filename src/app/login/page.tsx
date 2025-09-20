@@ -7,8 +7,8 @@ import { Label } from "@/components/ui/label";
 import { Logo } from "@/components/logo";
 import Link from "next/link";
 import { Separator } from "@/components/ui/separator";
-import { signInWithGoogle } from "@/lib/firebase/auth";
-import { useRouter } from "next/navigation";
+import { signInWithGoogle, signInWithApple, signInWithFacebook, signInWithEmail } from "@/lib/firebase/auth";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useState } from "react";
 import { Loader2 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
@@ -27,12 +27,17 @@ const FacebookIcon = () => (
 
 export default function LoginPage() {
     const router = useRouter();
+    const searchParams = useSearchParams();
+    const [email, setEmail] = useState('');
+    const [password, setPassword] = useState('');
     const [isLoading, setIsLoading] = useState(false);
     const { toast } = useToast();
 
-    const handleGoogleSignIn = async () => {
+    const redirectUrl = searchParams.get('redirect') || '/dashboard';
+
+    const handleSignIn = async (providerAction: () => Promise<{ user: any; error: string | null }>) => {
         setIsLoading(true);
-        const { user, error } = await signInWithGoogle();
+        const { user, error } = await providerAction();
         if (error) {
             toast({
                 variant: "destructive",
@@ -41,8 +46,13 @@ export default function LoginPage() {
             });
             setIsLoading(false);
         } else {
-            router.push('/dashboard');
+            router.push(redirectUrl);
         }
+    };
+    
+    const handleEmailSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
+        event.preventDefault();
+        await handleSignIn(() => signInWithEmail(email, password));
     };
 
     return (
@@ -56,10 +66,10 @@ export default function LoginPage() {
                     <CardDescription>Welcome back! Sign in to your account.</CardDescription>
                 </CardHeader>
                 <CardContent>
-                    <div className="space-y-4">
+                    <form onSubmit={handleEmailSubmit} className="space-y-4">
                         <div className="space-y-2">
                             <Label htmlFor="email">Email</Label>
-                            <Input id="email" type="email" placeholder="m@example.com" required />
+                            <Input id="email" type="email" placeholder="m@example.com" required value={email} onChange={(e) => setEmail(e.target.value)} />
                         </div>
                         <div className="space-y-2">
                             <div className="flex items-center">
@@ -68,24 +78,24 @@ export default function LoginPage() {
                                     Forgot your password?
                                 </Link>
                             </div>
-                            <Input id="password" type="password" required />
+                            <Input id="password" type="password" required value={password} onChange={(e) => setPassword(e.target.value)} />
                         </div>
                         <Button type="submit" className="w-full" disabled={isLoading}>
                             {isLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
                             Sign In
                         </Button>
-                    </div>
+                    </form>
                     <Separator className="my-6" />
                     <div className="space-y-4">
-                        <Button variant="outline" className="w-full" onClick={handleGoogleSignIn} disabled={isLoading}>
+                        <Button variant="outline" className="w-full" onClick={() => handleSignIn(signInWithGoogle)} disabled={isLoading}>
                            {isLoading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <GoogleIcon />}
                             Sign in with Google
                         </Button>
-                        <Button variant="outline" className="w-full" disabled={isLoading}>
+                        <Button variant="outline" className="w-full" onClick={() => handleSignIn(signInWithApple)} disabled={isLoading}>
                            <AppleIcon />
                             Sign in with Apple
                         </Button>
-                         <Button variant="outline" className="w-full" disabled={isLoading}>
+                         <Button variant="outline" className="w-full" onClick={() => handleSignIn(signInWithFacebook)} disabled={isLoading}>
                             <FacebookIcon />
                             Sign in with Facebook
                         </Button>

@@ -9,6 +9,10 @@ import Link from "next/link";
 import { Separator } from "@/components/ui/separator";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useRouter } from "next/navigation";
+import { useState } from "react";
+import { useToast } from "@/hooks/use-toast";
+import { signUpWithEmail, signInWithGoogle, signInWithApple, signInWithFacebook } from "@/lib/firebase/auth";
+import { Loader2 } from "lucide-react";
 
 const GoogleIcon = () => (
     <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"><path fill="currentColor" d="M21.8 10.2v.5c0 4.2-2.6 7.8-6.4 7.8c-3.9 0-7.1-3.2-7.1-7.1s3.2-7.1 7.1-7.1c1.8 0 3.4.6 4.7 1.7l-1.9 1.9c-.8-.7-2-1.2-2.8-1.2c-2.3 0-4.2 1.9-4.2 4.2s1.9 4.2 4.2 4.2c2.6 0 3.8-1.8 4-2.8h-4v-2.7h6.8Z"/></svg>
@@ -24,13 +28,48 @@ const FacebookIcon = () => (
 
 export default function SignupPage() {
     const router = useRouter();
+    const { toast } = useToast();
+    const [email, setEmail] = useState('');
+    const [password, setPassword] = useState('');
+    const [isLoading, setIsLoading] = useState(false);
+    const [isSocialLoading, setIsSocialLoading] = useState<string | null>(null);
 
-    const handleSignup = (event: React.FormEvent<HTMLFormElement>) => {
+    const handleEmailSignup = async (event: React.FormEvent<HTMLFormElement>) => {
         event.preventDefault();
-        // Here you would handle the signup logic
-        // On success, redirect to the registration form
-        router.push('/register');
+        setIsLoading(true);
+        const { user, error } = await signUpWithEmail(email, password);
+        if (error) {
+            toast({
+                variant: "destructive",
+                title: "Sign up failed.",
+                description: error,
+            });
+            setIsLoading(false);
+        } else {
+            router.push('/register');
+        }
     };
+    
+    const handleSocialSignup = async (provider: 'google' | 'apple' | 'facebook') => {
+        setIsSocialLoading(provider);
+        let authPromise;
+        if (provider === 'google') authPromise = signInWithGoogle();
+        else if (provider === 'apple') authPromise = signInWithApple();
+        else authPromise = signInWithFacebook();
+        
+        const { user, error } = await authPromise;
+
+        if (error) {
+            toast({
+                variant: "destructive",
+                title: "Sign up failed.",
+                description: error,
+            });
+        } else {
+            router.push('/register');
+        }
+        setIsSocialLoading(null);
+    }
 
     return (
         <div className="flex min-h-screen items-center justify-center bg-background p-4">
@@ -46,30 +85,24 @@ export default function SignupPage() {
                     <Tabs defaultValue="email">
                         <TabsList className="grid w-full grid-cols-2">
                             <TabsTrigger value="email">Email</TabsTrigger>
-                            <TabsTrigger value="phone">Phone</TabsTrigger>
+                            <TabsTrigger value="phone" disabled>Phone</TabsTrigger>
                         </TabsList>
-                        <form onSubmit={handleSignup}>
+                        <form onSubmit={handleEmailSignup}>
                             <TabsContent value="email" className="space-y-4">
                                 <div className="space-y-2">
                                     <Label htmlFor="email">Email</Label>
-                                    <Input id="email" type="email" placeholder="m@example.com" required />
+                                    <Input id="email" type="email" placeholder="m@example.com" required value={email} onChange={(e) => setEmail(e.target.value)} />
                                 </div>
                                 <div className="space-y-2">
                                     <Label htmlFor="password">Password</Label>
-                                    <Input id="password" type="password" required />
+                                    <Input id="password" type="password" required value={password} onChange={(e) => setPassword(e.target.value)} />
                                 </div>
                             </TabsContent>
                             <TabsContent value="phone" className="space-y-4">
-                                <div className="space-y-2">
-                                    <Label htmlFor="phone">Phone Number</Label>
-                                    <Input id="phone" type="tel" placeholder="+1 234 567 890" required />
-                                </div>
-                                 <div className="space-y-2">
-                                    <Label htmlFor="otp">One-Time Password</Label>
-                                    <Input id="otp" type="text" placeholder="Enter OTP" required />
-                                </div>
+                                {/* Phone signup form can be built out here */}
                             </TabsContent>
-                             <Button type="submit" className="w-full mt-4">
+                             <Button type="submit" className="w-full mt-4" disabled={isLoading}>
+                                {isLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
                                 Create Account
                             </Button>
                         </form>
@@ -77,16 +110,16 @@ export default function SignupPage() {
                     
                     <Separator className="my-6" />
                     <div className="space-y-4">
-                        <Button variant="outline" className="w-full">
-                            <GoogleIcon />
+                        <Button variant="outline" className="w-full" onClick={() => handleSocialSignup('google')} disabled={!!isSocialLoading}>
+                           {isSocialLoading === 'google' ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <GoogleIcon />}
                            Sign up with Google
                         </Button>
-                        <Button variant="outline" className="w-full">
-                            <AppleIcon />
+                        <Button variant="outline" className="w-full" onClick={() => handleSocialSignup('apple')} disabled={!!isSocialLoading}>
+                            {isSocialLoading === 'apple' ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <AppleIcon />}
                             Sign up with Apple
                         </Button>
-                        <Button variant="outline" className="w-full">
-                            <FacebookIcon />
+                        <Button variant="outline" className="w-full" onClick={() => handleSocialSignup('facebook')} disabled={!!isSocialLoading}>
+                            {isSocialLoading === 'facebook' ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <FacebookIcon />}
                             Sign up with Facebook
                         </Button>
                     </div>
