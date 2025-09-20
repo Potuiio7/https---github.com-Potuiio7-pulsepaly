@@ -11,12 +11,11 @@ import { Skeleton } from "@/components/ui/skeleton";
 export default function DashboardPage() {
   const [riskAssessment, setRiskAssessment] = useState<AssessInjuryRiskOutput | null>(null);
   const [loading, setLoading] = useState(true);
-  const [performanceData, setPerformanceData] = useState<any[] | null>(null);
+  const [performanceData, setPerformanceData] = useState<any[]>([]);
 
   useEffect(() => {
     async function fetchData() {
       try {
-        // We are already setting loading to true by default, so no need to set it again.
         const mockInput = {
           playerProfile: "24-year-old male, 180cm, 75kg, Striker. History of minor ankle sprains.",
           trainingData: "High-intensity sprint drills and shooting practice for 60 minutes.",
@@ -103,7 +102,7 @@ export default function DashboardPage() {
           <CardHeader>
             <CardTitle>Injury Risk Assessment</CardTitle>
             <CardDescription>AI-powered analysis of your current injury risk.</CardDescription>
-          </Header>
+          </CardHeader>
           <CardContent className="space-y-4">
             {loading ? (
               <div className="space-y-4 pt-2">
@@ -143,7 +142,11 @@ export default function DashboardPage() {
             <CardDescription>Energy expenditure (kcal) this week.</CardDescription>
           </CardHeader>
           <CardContent className="pl-2">
-          {performanceData ? (
+          {loading ? (
+            <div className="flex items-center justify-center h-[280px]">
+                <Skeleton className="h-full w-full" />
+            </div>
+            ) : (
             <ResponsiveContainer width="100%" height={280}>
                 <BarChart data={performanceData}>
                   <XAxis dataKey="name" stroke="hsl(var(--muted-foreground))" fontSize={12} tickLine={false} axisLine={false} />
@@ -159,10 +162,6 @@ export default function DashboardPage() {
                   <Bar dataKey="total" fill="hsl(var(--primary))" radius={[4, 4, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>
-            ) : (
-                <div className="flex items-center justify-center h-[280px]">
-                    <Skeleton className="h-full w-full" />
-                </div>
             )}
           </CardContent>
         </Card>
