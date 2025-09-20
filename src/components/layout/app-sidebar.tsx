@@ -20,6 +20,7 @@ import {
   FileVideo,
   Bed,
 } from "lucide-react";
+import { useEffect, useState } from "react";
 
 const navItems = [
   { href: "/profile", icon: User, label: "Profile" },
@@ -32,6 +33,11 @@ const navItems = [
 
 export default function AppSidebar() {
   const pathname = usePathname();
+  const [activePath, setActivePath] = useState(pathname);
+
+  useEffect(() => {
+    setActivePath(pathname);
+  }, [pathname]);
 
   return (
     <Sidebar>
@@ -49,7 +55,7 @@ export default function AppSidebar() {
             <SidebarMenuItem key={item.label}>
               <SidebarMenuButton
                 asChild
-                isActive={pathname.startsWith(item.href)}
+                isActive={activePath.startsWith(item.href)}
                 tooltip={item.label}
               >
                 <Link href={item.href}>
