@@ -14,6 +14,7 @@ import { cn } from "@/lib/utils";
 import { format } from "date-fns";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 
 const sports = ["Football", "Basketball", "Athletics", "Rugby", "Tennis", "Cricket"];
 const footballPositions = ["Defender", "Midfielder", "Striker", "Goalkeeper"];
@@ -22,6 +23,7 @@ const trainingLevels = ["Beginner", "Intermediate", "Professional"];
 
 export default function RegisterPage() {
     const [date, setDate] = useState<Date>();
+    const [role, setRole] = useState("player");
     const router = useRouter();
 
     const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
@@ -45,6 +47,25 @@ export default function RegisterPage() {
                 </CardHeader>
                 <CardContent>
                     <form onSubmit={handleSubmit} className="space-y-6">
+                        <div className="space-y-2">
+                            <Label>What is your role?</Label>
+                            <RadioGroup defaultValue="player" value={role} onValueChange={setRole} className="grid grid-cols-2 gap-4">
+                                <div>
+                                    <RadioGroupItem value="player" id="player" className="peer sr-only" />
+                                    <Label htmlFor="player" className="flex flex-col items-center justify-between rounded-md border-2 border-muted bg-popover p-4 hover:bg-accent hover:text-accent-foreground peer-data-[state=checked]:border-primary [&:has([data-state=checked])]:border-primary">
+                                        Player
+                                    </Label>
+                                </div>
+                                 <div>
+                                    <RadioGroupItem value="coach" id="coach" className="peer sr-only" />
+                                    <Label htmlFor="coach" className="flex flex-col items-center justify-between rounded-md border-2 border-muted bg-popover p-4 hover:bg-accent hover:text-accent-foreground peer-data-[state=checked]:border-primary [&:has([data-state=checked])]:border-primary">
+                                        Coach
+                                    </Label>
+                                </div>
+                            </RadioGroup>
+                        </div>
+
+
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                             <div className="space-y-2">
                                 <Label htmlFor="full-name">Full Name</Label>
@@ -77,79 +98,83 @@ export default function RegisterPage() {
                             </div>
                         </div>
 
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                            <div className="space-y-2">
-                                <Label htmlFor="sport-type">Sport</Label>
-                                <Select required>
-                                    <SelectTrigger id="sport-type">
-                                        <SelectValue placeholder="Select your sport" />
-                                    </SelectTrigger>
-                                    <SelectContent>
-                                        {sports.map(sport => <SelectItem key={sport} value={sport}>{sport}</SelectItem>)}
-                                    </SelectContent>
-                                </Select>
+                        {role === 'player' && (
+                          <>
+                            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div className="space-y-2">
+                                    <Label htmlFor="sport-type">Sport</Label>
+                                    <Select required>
+                                        <SelectTrigger id="sport-type">
+                                            <SelectValue placeholder="Select your sport" />
+                                        </SelectTrigger>
+                                        <SelectContent>
+                                            {sports.map(sport => <SelectItem key={sport} value={sport}>{sport}</SelectItem>)}
+                                        </SelectContent>
+                                    </Select>
+                                </div>
+                                <div className="space-y-2">
+                                    <Label htmlFor="primary-position">Primary Position</Label>
+                                    <Select required>
+                                        <SelectTrigger id="primary-position">
+                                            <SelectValue placeholder="Select your position" />
+                                        </SelectTrigger>
+                                        <SelectContent>
+                                            {footballPositions.map(pos => <SelectItem key={pos} value={pos}>{pos}</SelectItem>)}
+                                        </SelectContent>
+                                    </Select>
+                                </div>
                             </div>
-                            <div className="space-y-2">
-                                <Label htmlFor="primary-position">Primary Position</Label>
-                                <Select required>
-                                    <SelectTrigger id="primary-position">
-                                        <SelectValue placeholder="Select your position" />
-                                    </SelectTrigger>
-                                    <SelectContent>
-                                        {footballPositions.map(pos => <SelectItem key={pos} value={pos}>{pos}</SelectItem>)}
-                                    </SelectContent>
-                                </Select>
+                            
+                            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                                <div className="space-y-2">
+                                    <Label htmlFor="height">Height (cm)</Label>
+                                    <Input id="height" type="number" placeholder="180" required />
+                                </div>
+                                <div className="space-y-2">
+                                    <Label htmlFor="weight">Weight (kg)</Label>
+                                    <Input id="weight" type="number" placeholder="75" required />
+                                </div>
+                                <div className="space-y-2">
+                                    <Label htmlFor="dominant-foot">Dominant Foot/Hand</Label>
+                                    <Select>
+                                        <SelectTrigger id="dominant-foot">
+                                            <SelectValue placeholder="Select dominance" />
+                                        </SelectTrigger>
+                                        <SelectContent>
+                                            <SelectItem value="left">Left</SelectItem>
+                                            <SelectItem value="right">Right</SelectItem>
+                                            <SelectItem value="ambidextrous">Ambidextrous</SelectItem>
+                                        </SelectContent>
+                                    </Select>
+                                </div>
                             </div>
-                        </div>
-                        
-                        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                             <div className="space-y-2">
-                                <Label htmlFor="height">Height (cm)</Label>
-                                <Input id="height" type="number" placeholder="180" required />
-                            </div>
-                            <div className="space-y-2">
-                                <Label htmlFor="weight">Weight (kg)</Label>
-                                <Input id="weight" type="number" placeholder="75" required />
-                            </div>
-                             <div className="space-y-2">
-                                <Label htmlFor="dominant-foot">Dominant Foot/Hand</Label>
-                                <Select>
-                                    <SelectTrigger id="dominant-foot">
-                                        <SelectValue placeholder="Select dominance" />
-                                    </SelectTrigger>
-                                    <SelectContent>
-                                        <SelectItem value="left">Left</SelectItem>
-                                        <SelectItem value="right">Right</SelectItem>
-                                        <SelectItem value="ambidextrous">Ambidextrous</SelectItem>
-                                    </SelectContent>
-                                </Select>
-                            </div>
-                        </div>
 
-                         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                             <div className="space-y-2">
-                                <Label htmlFor="injury-history">Injury History</Label>
-                                <Select>
-                                    <SelectTrigger id="injury-history">
-                                        <SelectValue placeholder="Any past injuries?" />
-                                    </SelectTrigger>
-                                    <SelectContent>
-                                         {injuryHistory.map(injury => <SelectItem key={injury} value={injury}>{injury}</SelectItem>)}
-                                    </SelectContent>
-                                </Select>
+                            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div className="space-y-2">
+                                    <Label htmlFor="injury-history">Injury History</Label>
+                                    <Select>
+                                        <SelectTrigger id="injury-history">
+                                            <SelectValue placeholder="Any past injuries?" />
+                                        </SelectTrigger>
+                                        <SelectContent>
+                                            {injuryHistory.map(injury => <SelectItem key={injury} value={injury}>{injury}</SelectItem>)}
+                                        </SelectContent>
+                                    </Select>
+                                </div>
+                                <div className="space-y-2">
+                                    <Label htmlFor="training-level">Preferred Training Level</Label>
+                                    <Select required>
+                                        <SelectTrigger id="training-level">
+                                            <SelectValue placeholder="Select your level" />
+                                        </SelectTrigger>
+                                        <SelectContent>
+                                            {trainingLevels.map(level => <SelectItem key={level} value={level}>{level}</SelectItem>)}
+                                        </SelectContent>
+                                    </Select>
+                                </div>
                             </div>
-                            <div className="space-y-2">
-                                <Label htmlFor="training-level">Preferred Training Level</Label>
-                                <Select required>
-                                    <SelectTrigger id="training-level">
-                                        <SelectValue placeholder="Select your level" />
-                                    </SelectTrigger>
-                                    <SelectContent>
-                                         {trainingLevels.map(level => <SelectItem key={level} value={level}>{level}</SelectItem>)}
-                                    </SelectContent>
-                                </Select>
-                            </div>
-                        </div>
+                          </>
+                        )}
                         
                         <div className="space-y-2">
                             <Label htmlFor="club-name">Club/Team Name (Optional)</Label>
@@ -157,7 +182,7 @@ export default function RegisterPage() {
                         </div>
 
                         <Button type="submit" className="w-full">
-                            Complete Profile & Continue
+                            Complete Profile &amp; Continue
                         </Button>
                     </form>
                 </CardContent>
