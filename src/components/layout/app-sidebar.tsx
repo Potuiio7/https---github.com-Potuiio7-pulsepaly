@@ -2,7 +2,7 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import {
   Sidebar,
   SidebarHeader,
@@ -10,6 +10,7 @@ import {
   SidebarMenu,
   SidebarMenuItem,
   SidebarMenuButton,
+  SidebarFooter,
 } from "@/components/ui/sidebar";
 import { Logo } from "@/components/logo";
 import {
@@ -19,8 +20,12 @@ import {
   BotMessageSquare,
   FileVideo,
   Bed,
+  LogOut,
 } from "lucide-react";
 import { useEffect, useState } from "react";
+import { useAuth, signOut } from "@/lib/firebase/auth";
+import type { User as FirebaseUser } from 'firebase/auth';
+
 
 const navItems = [
   { href: "/profile", icon: User, label: "Profile" },
@@ -34,10 +39,29 @@ const navItems = [
 export default function AppSidebar() {
   const pathname = usePathname();
   const [activePath, setActivePath] = useState(pathname);
+  const auth = useAuth();
+  const router = useRouter();
+  const [user, setUser] = useState<FirebaseUser | null>(null);
 
   useEffect(() => {
     setActivePath(pathname);
   }, [pathname]);
+
+  useEffect(() => {
+    const unsubscribe = auth.onAuthStateChanged((user) => {
+      setUser(user);
+    });
+    return () => unsubscribe();
+  }, [auth]);
+
+  const handleSignOut = async () => {
+    await signOut();
+    router.push('/login');
+  };
+
+  if (pathname === '/login') {
+      return null;
+  }
 
   return (
     <Sidebar>
@@ -67,6 +91,18 @@ export default function AppSidebar() {
           ))}
         </SidebarMenu>
       </SidebarContent>
+      <SidebarFooter>
+        {user && (
+           <SidebarMenu>
+            <SidebarMenuItem>
+                <SidebarMenuButton onClick={handleSignOut} tooltip="Sign Out">
+                    <LogOut />
+                    <span>Sign Out</span>
+                </SidebarMenuButton>
+            </SidebarMenuItem>
+           </SidebarMenu>
+        )}
+      </SidebarFooter>
     </Sidebar>
   );
 }
