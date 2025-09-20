@@ -7,6 +7,11 @@ import { Label } from "@/components/ui/label";
 import { Logo } from "@/components/logo";
 import Link from "next/link";
 import { Separator } from "@/components/ui/separator";
+import { signInWithGoogle } from "@/lib/firebase/auth";
+import { useRouter } from "next/navigation";
+import { useState } from "react";
+import { Loader2 } from "lucide-react";
+import { useToast } from "@/hooks/use-toast";
 
 const GoogleIcon = () => (
     <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"><path fill="currentColor" d="M21.8 10.2v.5c0 4.2-2.6 7.8-6.4 7.8c-3.9 0-7.1-3.2-7.1-7.1s3.2-7.1 7.1-7.1c1.8 0 3.4.6 4.7 1.7l-1.9 1.9c-.8-.7-2-1.2-2.8-1.2c-2.3 0-4.2 1.9-4.2 4.2s1.9 4.2 4.2 4.2c2.6 0 3.8-1.8 4-2.8h-4v-2.7h6.8Z"/></svg>
@@ -21,6 +26,25 @@ const FacebookIcon = () => (
 )
 
 export default function LoginPage() {
+    const router = useRouter();
+    const [isLoading, setIsLoading] = useState(false);
+    const { toast } = useToast();
+
+    const handleGoogleSignIn = async () => {
+        setIsLoading(true);
+        const { user, error } = await signInWithGoogle();
+        if (error) {
+            toast({
+                variant: "destructive",
+                title: "Uh oh! Something went wrong.",
+                description: error,
+            });
+            setIsLoading(false);
+        } else {
+            router.push('/dashboard');
+        }
+    };
+
     return (
         <div className="flex min-h-screen items-center justify-center bg-background p-4">
             <Card className="w-full max-w-md">
@@ -46,21 +70,22 @@ export default function LoginPage() {
                             </div>
                             <Input id="password" type="password" required />
                         </div>
-                        <Button type="submit" className="w-full">
+                        <Button type="submit" className="w-full" disabled={isLoading}>
+                            {isLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
                             Sign In
                         </Button>
                     </div>
                     <Separator className="my-6" />
                     <div className="space-y-4">
-                        <Button variant="outline" className="w-full">
-                            <GoogleIcon />
+                        <Button variant="outline" className="w-full" onClick={handleGoogleSignIn} disabled={isLoading}>
+                           {isLoading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <GoogleIcon />}
                             Sign in with Google
                         </Button>
-                        <Button variant="outline" className="w-full">
+                        <Button variant="outline" className="w-full" disabled={isLoading}>
                            <AppleIcon />
                             Sign in with Apple
                         </Button>
-                         <Button variant="outline" className="w-full">
+                         <Button variant="outline" className="w-full" disabled={isLoading}>
                             <FacebookIcon />
                             Sign in with Facebook
                         </Button>
