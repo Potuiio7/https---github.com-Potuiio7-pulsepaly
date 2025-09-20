@@ -1,3 +1,4 @@
+
 "use client";
 
 import Link from "next/link";
@@ -21,12 +22,12 @@ import {
 } from "lucide-react";
 
 const navItems = [
+  { href: "/profile", icon: User, label: "Profile" },
   { href: "/dashboard", icon: LayoutDashboard, label: "Dashboard" },
   { href: "/analysis", icon: FileVideo, label: "Analysis" },
   { href: "/training", icon: BotMessageSquare, label: "Training Plan" },
   { href: "/reports", icon: LineChart, label: "Reports" },
   { href: "/sleep", icon: Bed, label: "Sleep" },
-  { href: "/profile", icon: User, label: "Profile" },
 ];
 
 export default function AppSidebar() {
