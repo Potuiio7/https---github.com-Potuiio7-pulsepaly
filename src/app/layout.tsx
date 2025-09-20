@@ -1,12 +1,12 @@
 import type { Metadata } from 'next';
 import './globals.css';
 import { Toaster } from "@/components/ui/toaster";
-import AppSidebar from "@/components/layout/app-sidebar";
 import { SidebarProvider, SidebarInset } from "@/components/ui/sidebar";
+import AppSidebar from '@/components/layout/app-sidebar';
 
 
 export const metadata: Metadata = {
-  title: 'PulsePlay',
+  title: 'PulseGuard',
   description: 'Your AI Sports Injury Prevention & Performance Coach',
 };
 

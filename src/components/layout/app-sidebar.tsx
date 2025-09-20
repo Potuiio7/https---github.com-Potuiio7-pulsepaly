@@ -38,28 +38,31 @@ const navItems = [
 
 export default function AppSidebar() {
   const pathname = usePathname();
-  const [activePath, setActivePath] = useState('');
   const auth = useAuth();
   const router = useRouter();
   const [user, setUser] = useState<FirebaseUser | null>(null);
+  const [isClient, setIsClient] = useState(false);
 
   useEffect(() => {
-    setActivePath(pathname);
-  }, [pathname]);
+    setIsClient(true);
+  }, []);
 
   useEffect(() => {
     const unsubscribe = auth.onAuthStateChanged((user) => {
       setUser(user);
+      if (!user && pathname !== '/login') {
+        router.push('/login');
+      }
     });
     return () => unsubscribe();
-  }, [auth]);
+  }, [auth, pathname, router]);
 
   const handleSignOut = async () => {
     await signOut();
     router.push('/login');
   };
 
-  if (pathname === '/login') {
+  if (!isClient || pathname === '/login') {
       return null;
   }
 
@@ -69,7 +72,7 @@ export default function AppSidebar() {
         <div className="flex items-center gap-2">
           <Logo className="w-8 h-8 text-primary" />
           <span className="font-bold text-xl tracking-tight group-data-[collapsible=icon]:hidden">
-            PulsePlay
+            PulseGuard
           </span>
         </div>
       </SidebarHeader>
@@ -79,7 +82,7 @@ export default function AppSidebar() {
             <SidebarMenuItem key={item.label}>
               <SidebarMenuButton
                 asChild
-                isActive={activePath.startsWith(item.href)}
+                isActive={pathname.startsWith(item.href)}
                 tooltip={item.label}
               >
                 <Link href={item.href}>
