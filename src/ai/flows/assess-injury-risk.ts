@@ -49,15 +49,18 @@ const prompt = ai.definePrompt({
   name: 'assessInjuryRiskPrompt',
   input: {schema: AssessInjuryRiskInputSchema},
   output: {schema: AssessInjuryRiskOutputSchema},
-  prompt: `You are an AI assistant that assesses the injury risk of an athlete based on their profile, training data, and biometric data.
+  prompt: `You are an AI sports scientist specializing in athlete injury prevention.
 
-  Analyze the provided information and generate an injury risk score, identify the key risk factors, and provide personalized recommendations for injury prevention.
+  Analyze the provided athlete information to assess their injury risk. Consider their profile, recent training load, and real-time biometric data. Your analysis should be holistic, blending all available data to create a comprehensive risk profile.
 
   Player Profile: {{{playerProfile}}}
   Training Data: {{{trainingData}}}
   Biometric Data: {{{biometricData}}}
 
-  Respond with an injuryRiskScore (0-100), riskFactors, and recommendations based on the data provided.
+  Based on your analysis, generate:
+  1.  An 'injuryRiskScore' from 0-100.
+  2.  A summary of the key 'riskFactors' contributing to this score.
+  3.  Actionable 'recommendations' for adjusting training, improving recovery, or taking other preventive measures.
   `,
 });
 
