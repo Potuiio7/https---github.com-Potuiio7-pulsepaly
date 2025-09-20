@@ -17,6 +17,7 @@ import {
   User,
   BotMessageSquare,
   FileVideo,
+  Bed,
 } from "lucide-react";
 
 const navItems = [
@@ -24,6 +25,7 @@ const navItems = [
   { href: "/analysis", icon: FileVideo, label: "Analysis" },
   { href: "/training", icon: BotMessageSquare, label: "Training Plan" },
   { href: "/reports", icon: LineChart, label: "Reports" },
+  { href: "/sleep", icon: Bed, label: "Sleep" },
   { href: "/profile", icon: User, label: "Profile" },
 ];
 
