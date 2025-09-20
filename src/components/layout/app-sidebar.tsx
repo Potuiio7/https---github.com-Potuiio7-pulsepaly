@@ -38,7 +38,7 @@ const navItems = [
 
 export default function AppSidebar() {
   const pathname = usePathname();
-  const [activePath, setActivePath] = useState(pathname);
+  const [activePath, setActivePath] = useState('');
   const auth = useAuth();
   const router = useRouter();
   const [user, setUser] = useState<FirebaseUser | null>(null);
