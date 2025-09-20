@@ -4,7 +4,7 @@ import { Toaster } from "@/components/ui/toaster";
 
 export const metadata: Metadata = {
   title: 'PulsePlay',
-  description: 'AI-powered injury prevention and performance for athletes.',
+  description: 'Your AI Sports Injury Prevention & Performance Coach',
 };
 
 export default function RootLayout({
