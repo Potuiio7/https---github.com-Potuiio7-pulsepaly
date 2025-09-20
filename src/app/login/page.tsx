@@ -12,6 +12,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { useState } from "react";
 import { Loader2 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 
 const GoogleIcon = () => (
     <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"><path fill="currentColor" d="M21.8 10.2v.5c0 4.2-2.6 7.8-6.4 7.8c-3.9 0-7.1-3.2-7.1-7.1s3.2-7.1 7.1-7.1c1.8 0 3.4.6 4.7 1.7l-1.9 1.9c-.8-.7-2-1.2-2.8-1.2c-2.3 0-4.2 1.9-4.2 4.2s1.9 4.2 4.2 4.2c2.6 0 3.8-1.8 4-2.8h-4v-2.7h6.8Z"/></svg>
@@ -86,20 +87,40 @@ export default function LoginPage() {
                         </Button>
                     </form>
                     <Separator className="my-6" />
+                    <TooltipProvider>
                     <div className="space-y-4">
                         <Button variant="outline" className="w-full" onClick={() => handleSignIn(signInWithGoogle)} disabled={isLoading}>
                            {isLoading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <GoogleIcon />}
                             Sign in with Google
                         </Button>
-                        <Button variant="outline" className="w-full" onClick={() => handleSignIn(signInWithApple)} disabled={isLoading}>
-                           <AppleIcon />
-                            Sign in with Apple
-                        </Button>
-                         <Button variant="outline" className="w-full" onClick={() => handleSignIn(signInWithFacebook)} disabled={isLoading}>
-                            <FacebookIcon />
-                            Sign in with Facebook
-                        </Button>
+                        <Tooltip>
+                            <TooltipTrigger asChild>
+                                <div className="w-full">
+                                <Button variant="outline" className="w-full" disabled>
+                                    <AppleIcon />
+                                    Sign in with Apple
+                                </Button>
+                                </div>
+                            </TooltipTrigger>
+                            <TooltipContent>
+                                <p>Coming soon!</p>
+                            </TooltipContent>
+                        </Tooltip>
+                         <Tooltip>
+                            <TooltipTrigger asChild>
+                                <div className="w-full">
+                                    <Button variant="outline" className="w-full" disabled>
+                                        <FacebookIcon />
+                                        Sign in with Facebook
+                                    </Button>
+                                </div>
+                            </TooltipTrigger>
+                            <TooltipContent>
+                                <p>Coming soon!</p>
+                            </TooltipContent>
+                        </Tooltip>
                     </div>
+                    </TooltipProvider>
                     <div className="mt-6 text-center text-sm">
                         Don't have an account?{" "}
                         <Link href="/signup" className="underline">
